@@ -1,0 +1,212 @@
+/* ================= Feed Fence: YouTube (desktop ytd-* and mobile web ytm-*) =================
+   Level classes stack: level 4 adds uf-yt-l2, uf-yt-l3 and uf-yt-l4 to <html>.
+   Never hidden at any level: the playlist panel, playlist pages, the player itself.        */
+
+/* L2: Shorts */
+.uf-yt-l2 ytd-reel-shelf-renderer,
+.uf-yt-l2 ytd-rich-shelf-renderer[is-shorts],
+.uf-yt-l2 ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+.uf-yt-l2 ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+.uf-yt-l2 ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+.uf-yt-l2 ytd-video-renderer:has(a[href^="/shorts/"]),
+.uf-yt-l2 grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+.uf-yt-l2 ytd-guide-entry-renderer:has(a[title="Shorts"]),
+.uf-yt-l2 ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+.uf-yt-l2 yt-tab-shape[tab-title="Shorts"],
+.uf-yt-l2 ytm-reel-shelf-renderer,
+.uf-yt-l2 ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+.uf-yt-l2 ytm-rich-section-renderer:has(ytm-reel-shelf-renderer),
+.uf-yt-l2 ytm-rich-item-renderer:has(a[href^="/shorts/"]),
+.uf-yt-l2 ytm-video-with-context-renderer:has(a[href^="/shorts/"]),
+.uf-yt-l2 ytm-pivot-bar-item-renderer:has(.pivot-shorts) {
+  display: none !important;
+}
+
+/* L3: suggested videos next to / under the player, end-screen cards, Explore & Trending */
+.uf-yt-l3 ytd-watch-flexy #related,
+.uf-yt-l3 ytd-watch-next-secondary-results-renderer,
+.uf-yt-l3 .ytp-endscreen-content,
+.uf-yt-l3 .ytp-ce-element,
+.uf-yt-l3 .ytp-fullscreen-grid,
+.uf-yt-l3 ytd-guide-section-renderer:has(a[href="/feed/trending"]),
+.uf-yt-l3 ytm-item-section-renderer[section-identifier="related-items"],
+html[data-uf-page="watch"].uf-yt-l3 ytm-single-column-watch-next-results-renderer ytm-video-with-context-renderer,
+html[data-uf-page="watch"].uf-yt-l3 ytm-single-column-watch-next-results-renderer ytm-compact-video-renderer {
+  display: none !important;
+}
+
+/* L4: home feed (a small panel with links to playlists is shown instead) */
+html[data-uf-page="home"].uf-yt-l4 ytd-browse[page-subtype="home"] #contents,
+html[data-uf-page="home"].uf-yt-l4 ytd-browse[page-subtype="home"] #header,
+html[data-uf-page="home"].uf-yt-l4 ytm-browse ytm-rich-grid-renderer,
+html[data-uf-page="home"].uf-yt-l4 ytm-feed-filter-chip-bar-renderer {
+  display: none !important;
+}
+
+/* L5: also subscriptions feed and comments */
+html[data-uf-page="subs"].uf-yt-l5 ytd-browse[page-subtype="subscriptions"] #contents,
+html[data-uf-page="subs"].uf-yt-l5 ytm-browse ytm-rich-grid-renderer,
+html[data-uf-page="subs"].uf-yt-l5 ytm-browse ytm-section-list-renderer,
+.uf-yt-l5 ytd-watch-flexy #comments,
+.uf-yt-l5 ytm-comments-entry-point-header-renderer,
+.uf-yt-l5 ytd-guide-entry-renderer:has(a[href="/feed/subscriptions"]),
+.uf-yt-l5 ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]) {
+  display: none !important;
+}
+
+/* Note: no rule above targets ytd-playlist-panel-renderer / ytm-playlist-panel-renderer,
+   so the playlist queue next to a playing video always stays. */
+
+/* ================= Feed Fence: Instagram (web) ================= */
+.uf-ig-l2 a[href="/reels/"],
+.uf-ig-l2 a[href^="/reels/"] {
+  display: none !important;
+}
+.uf-ig-l3 a[href="/explore/"],
+.uf-ig-l3 [data-uf-hidden="1"] {
+  display: none !important;
+}
+html[data-uf-page="home"].uf-ig-l4 main[role="main"] article,
+html[data-uf-page="home"].uf-ig-l4 main[role="main"] [data-uf-hidden] {
+  display: none !important;
+}
+
+/* ================= Feed Fence: TikTok (web) ================= */
+.uf-tt-l2 a[href="/foryou"], .uf-tt-l2 a[href^="/foryou?"],
+.uf-tt-l2 [data-e2e="nav-foryou"] {
+  display: none !important;
+}
+.uf-tt-l3 a[href="/explore"], .uf-tt-l3 a[href^="/live"],
+.uf-tt-l3 [data-e2e="nav-explore"], .uf-tt-l3 [data-e2e="nav-live"] {
+  display: none !important;
+}
+.uf-tt-l2 [data-uf-hidden="tt2"],
+.uf-tt-l3 [data-uf-hidden="tt3"],
+.uf-tt-l3 a[href*="/explore"], .uf-tt-l3 a[href*="/live"],
+.uf-tt-l3 [data-e2e*="explore"], .uf-tt-l3 [data-e2e*="live-tab"] {
+  display: none !important;
+}
+
+/* ================= Feed Fence: X / Twitter ================= */
+.uf-x-l2 [data-uf-hidden="tab"] {
+  display: none !important;
+}
+.uf-x-l3 [data-uf-hidden="1"],
+.uf-x-l3 [data-testid="sidebarColumn"] [aria-label="Timeline: Trending now"],
+.uf-x-l3 [data-testid="sidebarColumn"] aside,
+.uf-x-l3 a[href="/explore"][role="link"][data-testid="AppTabBar_Explore_Link"],
+html[data-uf-page="home"].uf-x-l3 [data-testid="cellInnerDiv"]:has([data-testid="UserCell"]),
+html[data-uf-page="explore"].uf-x-l3 [data-testid="primaryColumn"] [aria-label^="Timeline:"] {
+  display: none !important;
+}
+html[data-uf-page="home"].uf-x-l4 [data-testid="primaryColumn"] [aria-label^="Timeline:"] {
+  display: none !important;
+}
+
+/* ================= Feed Fence: Reddit ================= */
+.uf-rd-l2 a[href="/r/popular/"], .uf-rd-l2 a[href="/r/popular"],
+.uf-rd-l2 a[href="/r/all/"], .uf-rd-l2 a[href="/r/all"] {
+  display: none !important;
+}
+.uf-rd-l3 shreddit-post[recommendation-source],
+.uf-rd-l3 a[href="/explore/"], .uf-rd-l3 a[href="/explore"],
+.uf-rd-l3 [data-uf-hidden="1"] {
+  display: none !important;
+}
+html[data-uf-page="home"].uf-rd-l4 shreddit-feed,
+html[data-uf-page="home"].uf-rd-l4 shreddit-post,
+html[data-uf-page="home"].uf-rd-l4 [data-testid="post-container"] {
+  display: none !important;
+}
+
+/* ================= Feed Fence: Facebook ================= */
+.uf-fb-l2 [aria-label="Stories"],
+.uf-fb-l2 [aria-label="Reels"],
+.uf-fb-l2 a[href^="/reel/?s="],
+.uf-fb-l2 a[href="/watch/"], .uf-fb-l2 a[href$="facebook.com/watch/"],
+.uf-fb-l2 [aria-label="Video"][role="link"] {
+  display: none !important;
+}
+.uf-fb-l3 [data-uf-hidden="1"] {
+  display: none !important;
+}
+html[data-uf-page="home"].uf-fb-l4 [role="feed"],
+html[data-uf-page="home"].uf-fb-l4 [aria-label="Stories"] {
+  display: none !important;
+}
+
+/* ================= Shared look ================= */
+#uf-panel, #uf-odo, #uf-budget, #uf-bump {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  box-sizing: border-box;
+}
+#uf-panel *, #uf-budget *, #uf-bump * { box-sizing: border-box; }
+
+#uf-panel {
+  position: fixed; left: 50%; top: 32%; transform: translateX(-50%);
+  z-index: 2147483000; width: min(360px, 90vw);
+  background: #222840; color: #fff; border-radius: 18px; padding: 20px;
+  text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+#uf-panel .uf-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+#uf-panel .uf-sub { font-size: 14px; opacity: .8; margin-bottom: 14px; }
+#uf-panel .uf-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+#uf-panel.uf-block {
+  inset: 0; top: 0; left: 0; transform: none; width: 100%; height: 100%; border-radius: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 24px;
+  background: #161a2c; z-index: 2147483400;
+}
+#uf-panel.uf-block .uf-sub { max-width: 320px; }
+#uf-panel .uf-search { display: flex; gap: 8px; width: min(340px, 90%); margin: 4px auto 0; }
+#uf-panel .uf-search input {
+  flex: 1; min-width: 0; padding: 11px 12px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 16px; outline: none;
+}
+#uf-panel .uf-search button {
+  padding: 0 14px; border-radius: 12px; border: 0; background: #ffc457; color: #222840; font: inherit; font-weight: 700;
+}
+#uf-panel .uf-search + .uf-links { margin-top: 14px; }
+#uf-panel .uf-links a {
+  background: #ffc457; color: #222840 !important; text-decoration: none !important;
+  font-weight: 600; font-size: 14px; padding: 9px 14px; border-radius: 999px;
+}
+
+#uf-odo {
+  position: fixed; left: 12px; bottom: 76px; z-index: 2147483000;
+  background: rgba(34,40,64,.92); color: #ffc457; font-size: 12px; font-weight: 600;
+  padding: 6px 10px; border-radius: 999px; cursor: pointer; user-select: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+
+#uf-budget, #uf-bump {
+  position: fixed; inset: 0; z-index: 2147483600;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(15,18,32,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+#uf-bump { background: rgba(15,18,32,.94); }
+#uf-budget .uf-card, #uf-bump .uf-card {
+  width: min(380px, 90vw); background: #222840; color: #fff; border-radius: 22px;
+  padding: 26px 22px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+#uf-budget .uf-big { font-size: 44px; }
+#uf-budget .uf-title, #uf-bump .uf-title { font-size: 22px; font-weight: 700; margin: 6px 0; }
+#uf-budget .uf-sub, #uf-bump .uf-sub { font-size: 14px; opacity: .8; line-height: 1.4; }
+#uf-budget .uf-buttons, #uf-bump .uf-buttons { display: flex; gap: 10px; margin-top: 18px; }
+#uf-budget button, #uf-bump button {
+  flex: 1; font: inherit; font-size: 15px; font-weight: 600; padding: 12px; border-radius: 12px;
+  border: 1.5px solid rgba(255,255,255,.25); background: transparent; color: #fff; cursor: pointer;
+}
+#uf-budget button.uf-primary, #uf-bump button.uf-primary { background: #ffc457; color: #222840; border-color: #ffc457; }
+#uf-bump button:disabled { opacity: .35; cursor: default; }
+#uf-bump .uf-why {
+  width: 100%; margin-top: 14px; padding: 11px 12px; border-radius: 10px; font: inherit; font-size: 15px;
+  border: 1.5px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; outline: none;
+}
+#uf-bump .uf-breath {
+  width: 110px; height: 110px; margin: 0 auto 10px; border-radius: 50%;
+  background: radial-gradient(circle, #ffc457 0%, #ff963c 100%);
+  display: flex; align-items: center; justify-content: center;
+  animation: uf-breathe 8s ease-in-out infinite;
+}
+#uf-bump .uf-count { font-size: 34px; font-weight: 800; color: #222840; }
+@keyframes uf-breathe { 0%, 100% { transform: scale(.72); } 50% { transform: scale(1); } }

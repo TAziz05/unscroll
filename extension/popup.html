@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unscroll</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="32" height="32">
+    <div>
+      <h1>Unscroll</h1>
+      <p class="tag">Less feed, more you.</p>
+    </div>
+  </header>
+
+  <section class="odo">
+    <div class="odo-num" id="odoNum">0 m</div>
+    <div class="odo-cmp" id="odoCmp">scrolled today</div>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <div id="features"></div>
+  </section>
+
+  <section id="fenceSection">
+    <h2>Feed Fence</h2>
+    <div id="sliders"></div>
+  </section>
+
+  <section>
+    <h2>Settings</h2>
+    <label class="num">Scroll budget (screens)
+      <input type="number" id="budgetScreens" min="5" max="500" step="5">
+    </label>
+    <label class="num">Speed bump length (seconds)
+      <input type="number" id="speedbumpSeconds" min="3" max="60">
+    </label>
+    <label class="num">Skip the speed bump for (minutes) after continuing
+      <input type="number" id="speedbumpCooldownMin" min="0" max="240">
+    </label>
+    <p class="hint">Odometer, budget and speed bump run on:</p>
+    <div id="sites" class="sites"></div>
+  </section>
+
+  <footer>Coded with Claude (Opus 5.5) by Anthropic · made by TAziz322</footer>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
